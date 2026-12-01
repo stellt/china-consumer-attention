@@ -1,0 +1,121 @@
+# Attention-source keys per ticker.
+#
+# gdelt: GDELT DOC query. Quoted phrases; ambiguous names get a longer form or
+#   an OR-list. Machine translation means English queries also match
+#   Chinese-language coverage. Check a name by pasting its query into
+#   https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&query=... and
+#   reading the headlines.
+# wiki: English / Chinese Wikipedia article titles. Generate the full list with
+#   `python scripts/resolve_wiki_titles.py` (Wikidata lookup) and review it;
+#   only reviewed titles should be committed.
+# Southbound holdings need no keys: they come by HK stock code.
+
+gdelt:
+  9992.HK: '"Pop Mart"'
+  0325.HK: '"Bloks"'
+  9896.HK: '"Miniso"'
+  6181.HK: '"Laopu Gold"'
+  6168.HK: '"Zhou Liu Fu"'
+  1929.HK: '"Chow Tai Fook"'
+  0590.HK: '"Luk Fook"'
+  0116.HK: '"Chow Sang Sang"'
+  1318.HK: '"Mao Geping"'
+  2367.HK: '"Giant Biogene"'
+  1044.HK: '"Hengan International"'
+  6993.HK: '"Blue Moon Group"'
+  2097.HK: ("Mixue" OR "Mixue Bingcheng")
+  1364.HK: '"Guming"'
+  2589.HK: ("Auntea Jenny" OR "Hushang Ayi")
+  2555.HK: '"Chabaidao"'
+  2150.HK: '"Nayuki"'
+  CHA: '"Chagee"'
+  LKNCY: '"Luckin Coffee"'
+  6862.HK: '"Haidilao"'
+  9987.HK: '"Yum China"'
+  9922.HK: '"Jiumaojiu"'
+  0520.HK: '"Xiabuxiabu"'
+  1458.HK: '"Zhou Hei Ya"'
+  9633.HK: '"Nongfu Spring"'
+  0291.HK: '"China Resources Beer"'
+  0168.HK: '"Tsingtao Brewery"'
+  0345.HK: '"Vitasoy"'
+  0322.HK: ("Tingyi" OR "Master Kong")
+  0151.HK: '"Want Want"'
+  0220.HK: '"Uni-President China"'
+  1579.HK: '"Yihai International"'
+  2319.HK: '"Mengniu"'
+  6186.HK: '"Feihe"'
+  1112.HK: ("Health and Happiness" OR "H&H Group")
+  2020.HK: '"Anta Sports"'
+  2331.HK: '"Li Ning" (sportswear OR shares OR brand)'
+  1368.HK: '"Xtep"'
+  1361.HK: '"361 Degrees"'
+  3998.HK: '"Bosideng"'
+  6110.HK: '"Topsports"'
+  0300.HK: '"Midea Group"'
+  6690.HK: '"Haier Smart Home"'
+  1179.HK: ("H World Group" OR Huazhu)
+  ATAT: '"Atour"'
+wiki:
+  9992.HK:
+    en:
+    - Pop_Mart
+    - Labubu
+    zh:
+    - 泡泡玛特
+    - Labubu
+  9896.HK:
+    en:
+    - Miniso
+    zh:
+    - 名创优品
+  6181.HK:
+    en:
+    - Laopu_Gold
+    zh:
+    - 老铺黄金
+  1318.HK:
+    en:
+    - Mao_Geping
+    zh:
+    - 毛戈平
+  603605.SS:
+    en:
+    - Proya
+    zh:
+    - 珀莱雅
+  2097.HK:
+    en:
+    - Mixue_Ice_Cream_&_Tea
+    zh:
+    - 蜜雪冰城
+  CHA:
+    en:
+    - Chagee
+    zh:
+    - 霸王茶姬
+  6862.HK:
+    en:
+    - Haidilao
+    zh:
+    - 海底捞
+  9633.HK:
+    en:
+    - Nongfu_Spring
+    zh:
+    - 农夫山泉
+  2020.HK:
+    en:
+    - Anta_Sports
+    zh:
+    - 安踏体育
+  2331.HK:
+    en:
+    - Li-Ning_(company)
+    zh:
+    - 李宁公司
+  0325.HK:
+    en:
+    - Bloks_Group
+    zh:
+    - 布鲁可

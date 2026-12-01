@@ -1,0 +1,268 @@
+# Universe: China / Hong Kong consumer brands listed in Hong Kong or the US.
+#
+# Inclusion rule (fixed before looking at any returns):
+#   * Greater China headquartered, consumer-facing brand: food & beverage,
+#     restaurants and tea/coffee chains, apparel & sportswear, jewellery,
+#     beauty & personal care, toys & collectibles, home appliances, hotels.
+#   * Listed on HKEX main board or a US exchange; one line per company
+#     (HK line preferred for dual listings, so all prices share HK timing).
+#   * Excluded: internet platforms (Alibaba, JD, Meituan, PDD) because their
+#     attention is driven by tech/regulatory news; autos and EVs; education;
+#     pharma; OEM manufacturers with no consumer brand (e.g. Shenzhou).
+#   * Mainland A-shares excluded (short-selling is impractical and they trade
+#     on a different investor base); a possible robustness extension.
+#
+# fiscal_year_end_month: defaults to 12 (used for statutory results windows).
+# new_consumption: the 2024-26 "new consumption" names, tested as a subgroup.
+# shortable: on HKEX's Designated Securities Eligible for Short Selling list
+#   (Sep 2026 snapshot); US names assumed borrowable except OTC LKNCY.
+#   This is a current snapshot, not point-in-time; see README limitations.
+#
+# Point-in-time eligibility is applied weekly in features.eligible():
+# a name enters after IPO seasoning and only while it passes the liquidity
+# and price filters below, so the panel is unbalanced by design.
+
+sample:
+  start: '2016-01-01'
+  in_sample_end: '2022-12-31'
+eligibility:
+  ipo_seasoning_weeks: 13
+  min_median_dollar_volume_usd: 1000000
+  dollar_volume_window_weeks: 13
+  min_price_local: 1.0
+  min_names_per_week: 15
+fx_to_usd:
+  HKD: 0.128
+  USD: 1.0
+names:
+- ticker: 9992.HK
+  name: Pop Mart
+  sector: toys & collectibles
+  new_consumption: true
+  shortable: true
+- ticker: 0325.HK
+  name: Bloks
+  sector: toys & collectibles
+  new_consumption: true
+  shortable: true
+- ticker: 9896.HK
+  name: Miniso
+  sector: discount retail
+  new_consumption: true
+  shortable: true
+- ticker: 6181.HK
+  name: Laopu Gold
+  sector: jewellery
+  new_consumption: true
+  shortable: true
+- ticker: 6168.HK
+  name: Zhou Liu Fu
+  sector: jewellery
+  new_consumption: true
+  shortable: true
+- ticker: 1929.HK
+  name: Chow Tai Fook
+  sector: jewellery
+  new_consumption: false
+  shortable: true
+- ticker: 0590.HK
+  name: Luk Fook
+  sector: jewellery
+  new_consumption: false
+  shortable: true
+- ticker: 0116.HK
+  name: Chow Sang Sang
+  sector: jewellery
+  new_consumption: false
+  shortable: true
+- ticker: 1318.HK
+  name: Mao Geping
+  sector: beauty & personal care
+  new_consumption: true
+  shortable: true
+- ticker: 2367.HK
+  name: Giant Biogene
+  sector: beauty & personal care
+  new_consumption: true
+  shortable: true
+- ticker: 1044.HK
+  name: Hengan
+  sector: beauty & personal care
+  new_consumption: false
+  shortable: true
+- ticker: 6993.HK
+  name: Blue Moon
+  sector: beauty & personal care
+  new_consumption: false
+  shortable: true
+- ticker: 2097.HK
+  name: Mixue
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: true
+- ticker: 1364.HK
+  name: Guming
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: true
+- ticker: 2589.HK
+  name: Auntea Jenny
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: true
+- ticker: 2555.HK
+  name: Chabaidao
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: true
+- ticker: 2150.HK
+  name: Nayuki
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: false
+- ticker: CHA
+  name: Chagee
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: true
+- ticker: LKNCY
+  name: Luckin Coffee
+  sector: tea & coffee chains
+  new_consumption: true
+  shortable: false
+- ticker: 6862.HK
+  name: Haidilao
+  sector: restaurants
+  new_consumption: false
+  shortable: true
+- ticker: 9987.HK
+  name: Yum China
+  sector: restaurants
+  new_consumption: false
+  shortable: true
+- ticker: 9922.HK
+  name: Jiumaojiu
+  sector: restaurants
+  new_consumption: false
+  shortable: false
+- ticker: 0520.HK
+  name: Xiabuxiabu
+  sector: restaurants
+  new_consumption: false
+  shortable: false
+- ticker: 1458.HK
+  name: Zhou Hei Ya
+  sector: packaged food
+  new_consumption: false
+  shortable: false
+- ticker: 9633.HK
+  name: Nongfu Spring
+  sector: beverages
+  new_consumption: false
+  shortable: true
+- ticker: 0291.HK
+  name: China Resources Beer
+  sector: beverages
+  new_consumption: false
+  shortable: true
+- ticker: 0168.HK
+  name: Tsingtao Brewery
+  sector: beverages
+  new_consumption: false
+  shortable: true
+- ticker: 0345.HK
+  fiscal_year_end_month: 3
+  name: Vitasoy
+  sector: beverages
+  new_consumption: false
+  shortable: true
+- ticker: 0322.HK
+  name: Tingyi
+  sector: packaged food
+  new_consumption: false
+  shortable: true
+- ticker: 0151.HK
+  fiscal_year_end_month: 3
+  name: Want Want
+  sector: packaged food
+  new_consumption: false
+  shortable: true
+- ticker: 0220.HK
+  name: Uni-President China
+  sector: packaged food
+  new_consumption: false
+  shortable: true
+- ticker: 1579.HK
+  name: Yihai
+  sector: packaged food
+  new_consumption: false
+  shortable: true
+- ticker: 2319.HK
+  name: Mengniu
+  sector: dairy & infant nutrition
+  new_consumption: false
+  shortable: true
+- ticker: 6186.HK
+  name: China Feihe
+  sector: dairy & infant nutrition
+  new_consumption: false
+  shortable: true
+- ticker: 1112.HK
+  name: Health & Happiness
+  sector: dairy & infant nutrition
+  new_consumption: false
+  shortable: true
+- ticker: 2020.HK
+  name: Anta Sports
+  sector: sportswear & apparel
+  new_consumption: false
+  shortable: true
+- ticker: 2331.HK
+  name: Li Ning
+  sector: sportswear & apparel
+  new_consumption: false
+  shortable: true
+- ticker: 1368.HK
+  name: Xtep
+  sector: sportswear & apparel
+  new_consumption: false
+  shortable: true
+- ticker: 1361.HK
+  name: 361 Degrees
+  sector: sportswear & apparel
+  new_consumption: false
+  shortable: true
+- ticker: 3998.HK
+  name: Bosideng
+  sector: sportswear & apparel
+  new_consumption: false
+  shortable: true
+- ticker: 6110.HK
+  name: Topsports
+  sector: sportswear & apparel
+  new_consumption: false
+  shortable: true
+- ticker: 0300.HK
+  name: Midea
+  sector: home appliances
+  new_consumption: false
+  shortable: true
+- ticker: 6690.HK
+  name: Haier Smart Home
+  sector: home appliances
+  new_consumption: false
+  shortable: true
+- ticker: 1179.HK
+  name: H World
+  sector: hotels & travel
+  new_consumption: false
+  shortable: true
+- ticker: ATAT
+  name: Atour
+  sector: hotels & travel
+  new_consumption: true
+  shortable: true
+costs:
+  hk_stamp_duty_bps: 10
+  commission_slippage_bps: 10
+  short_borrow_bps_per_year: 300
