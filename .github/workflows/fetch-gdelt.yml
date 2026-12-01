@@ -19,8 +19,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas requests pyyaml
-      - run: python scripts/fetch_gdelt.py
+      - run: python scripts/fetch_gdelt.py 70   # minutes; leaves time to commit
       - name: Commit cached counts
+        if: always()   # keep whatever was fetched, even if throttled
         run: |
           git config user.name "stellt"
           git config user.email "150614701+stellt@users.noreply.github.com"

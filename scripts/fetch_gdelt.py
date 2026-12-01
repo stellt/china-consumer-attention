@@ -25,7 +25,12 @@ out.mkdir(parents=True, exist_ok=True)
 end = pd.Timestamp.today().strftime("%Y-%m-%d")
 session = requests.Session()
 done, failed = 0, []
+budget_s = float(sys.argv[1]) * 60 if len(sys.argv) > 1 else float("inf")  # stop cleanly before CI timeout
+t0 = time.time()
 for ticker, q in queries.items():
+    if time.time() - t0 > budget_s:
+        logging.warning("time budget used; stopping (re-run to resume)")
+        break
     path = out / f"gdelt_{ticker}.csv"
     if path.exists():
         done += 1
@@ -35,11 +40,11 @@ for ticker, q in queries.items():
     except RuntimeError as e:
         logging.warning("%s: %s", ticker, e)
         failed.append(ticker)
-        time.sleep(120)
         continue
     if not df.empty:
         df.to_csv(path, index=False)
         done += 1
+        logging.info("cached %s (%d rows)", ticker, len(df))
     else:
         logging.warning("%s: no coverage for %r", ticker, q)
 print(f"cached {done}/{len(queries)} names; still rate-limited: {failed}")
