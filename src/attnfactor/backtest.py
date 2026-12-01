@@ -128,8 +128,12 @@ def desk_long_short(
     min_names: int = 6,
     participation: float = 0.10,
     hedge_cost_bps: float = 1.0,
+    rebalance_every: int = 1,
 ) -> BacktestResult:
     """Sector-neutral, vol-scaled, beta-hedged long-short with a no-trade band.
+
+    ``rebalance_every`` = k only re-targets the book every k weeks (positions are
+    held, and still earn returns and pay borrow, in between).
 
     Each Friday t, using only data up to t:
       1. target  w*_i ∝ sector-neutral z(signal)_i / max(vol_12w_i, vol_floor),
@@ -163,9 +167,24 @@ def desk_long_short(
     cur = pd.Series(0.0, index=sig.columns)
     cur_hedge = 0.0
     rows, weights, caps = {}, {}, []
+    k_week = -1
     for date in sig.index:
         s = sig.loc[date].dropna()
         if len(s) < min_names:
+            continue
+        k_week += 1
+        if k_week % rebalance_every != 0 and cur.abs().sum() > 0:
+            # hold: earn returns on current book, pay borrow, no trades
+            b = betas.loc[date].reindex(cur.index).fillna(1.0)
+            hedge = -float((cur * b).sum())
+            r_names = fwd.loc[date].reindex(cur.index)
+            gross_ret = float((cur * r_names.fillna(0.0)).sum()) + hedge * float(mkt_fwd.get(date, 0.0))
+            tc = abs(hedge - cur_hedge) * hedge_cost_bps / 1e4
+            borrow = float(cur.clip(upper=0).abs().sum()) * costs.get("short_borrow_bps_per_year", 300) / 1e4 / 52
+            rows[date] = {"gross": gross_ret, "cost": tc + borrow, "net": gross_ret - tc - borrow,
+                          "turnover": 0.0, "net_exposure": float(cur.sum()), "hedge": hedge}
+            weights[date] = cur.copy()
+            cur_hedge = hedge
             continue
         z = sector_neutral_z(s, sec)
         tgt = z / vol.loc[date].reindex(z.index).clip(lower=vol_floor).fillna(np.inf)

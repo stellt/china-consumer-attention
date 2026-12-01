@@ -115,6 +115,10 @@ would mostly fit noise.
      Names off HKEX's short-sale list are long-only. Residual market beta (trailing
      52-week betas) is hedged with the Hang Seng Index. A no-trade band skips small
      rebalances to cut turnover.
+   * *Slow version*: the same desk book on `attn_4w` (trailing 4-week mean of the
+     signal), re-targeted every 4 weeks. It was added after the first live run showed
+     ~100% weekly turnover. The 4-week choice was fixed before looking at its results,
+     and both versions are reported.
    * *Naive tercile long-short*, as a baseline that shows what sector-neutrality and
      hedging change.
    * *Long-only tilt*: top third by signal, inverse-vol weighted, against an
@@ -147,10 +151,10 @@ and it's why Fama-MacBeth is the headline estimator.
 
 ```bash
 pip install -r requirements.txt
-make test        # 27 unit tests, no network
+make test        # 28 unit tests, no network
 make synthetic   # full pipeline on simulated data
 make wiki        # look up Wikipedia titles via Wikidata -> config/wiki_candidates.yaml (review!)
-export TUSHARE_TOKEN=...   # optional, for Southbound holdings
+echo YOUR_TOKEN > .tushare_token   # optional, for Southbound holdings (git-ignored)
 make live        # fetch live data and write reports/results_live.md (a few minutes; cached after)
 ```
 

@@ -116,12 +116,13 @@ Full-sample horse race with controls:
 
 Desk long-short: sector-neutral, vol-scaled, beta-hedged to the equal-weight universe, no-trade band, unshortable names long-only. Long-only tilt: top third inverse-vol vs equal-weight benchmark, so its Sharpe is an information ratio. Capacity: median AUM at which the largest weekly trade is 10% of that name's weekly volume.
 
-|                                     |   IS Sharpe |   IS t |   IS ann. ret |   OOS Sharpe |   OOS t |   OOS ann. ret |   max DD |   wkly turnover |   gross-net (bp/yr) |   capacity ($m) |
-|:------------------------------------|------------:|-------:|--------------:|-------------:|--------:|---------------:|---------:|----------------:|--------------------:|----------------:|
-| ('attn', 'desk long-short')         |        0.13 |   0.32 |          0.04 |         1.07 |    2.12 |           0.32 |    -0.66 |            0.66 |              946.19 |          155.7  |
-| ('flow', 'desk long-short')         |       -0.8  |  -2.02 |         -0.21 |        -0.05 |   -0.1  |          -0.01 |    -0.89 |            1.33 |             1657.05 |           81.46 |
-| ('attn_perp', 'desk long-short')    |        0.1  |   0.24 |          0.03 |         0.99 |    1.96 |           0.3  |    -0.67 |            0.88 |             1179.99 |          119.53 |
-| ('attn', 'naive tercile L/S')       |        0.06 |   0.14 |          0.02 |         0.91 |    1.8  |           0.25 |    -0.66 |            0.68 |             1008.88 |          nan    |
-| ('attn', 'long-only tilt (active)') |        0.05 |   0.13 |          0.01 |         0.79 |    1.56 |           0.12 |    -0.39 |            0.33 |              345.38 |          nan    |
+|                                           |   IS Sharpe |   IS t |   IS ann. ret |   OOS Sharpe |   OOS t |   OOS ann. ret |   max DD |   wkly turnover |   gross-net (bp/yr) |   capacity ($m) |
+|:------------------------------------------|------------:|-------:|--------------:|-------------:|--------:|---------------:|---------:|----------------:|--------------------:|----------------:|
+| ('attn', 'desk long-short')               |        0.13 |   0.32 |          0.04 |         1.07 |    2.12 |           0.32 |    -0.66 |            0.66 |              946.19 |          155.7  |
+| ('flow', 'desk long-short')               |       -0.8  |  -2.02 |         -0.21 |        -0.05 |   -0.1  |          -0.01 |    -0.89 |            1.33 |             1657.05 |           81.46 |
+| ('attn_perp', 'desk long-short')          |        0.1  |   0.24 |          0.03 |         0.99 |    1.96 |           0.3  |    -0.67 |            0.88 |             1179.99 |          119.53 |
+| ('attn_4w', 'desk L/S, 4-week rebalance') |       -0.08 |  -0.2  |         -0.02 |         0.78 |    1.55 |           0.24 |    -0.79 |            0.32 |              593.46 |           80.4  |
+| ('attn', 'naive tercile L/S')             |        0.06 |   0.14 |          0.02 |         0.91 |    1.8  |           0.25 |    -0.66 |            0.68 |             1008.88 |          nan    |
+| ('attn', 'long-only tilt (active)')       |        0.05 |   0.13 |          0.01 |         0.79 |    1.56 |           0.12 |    -0.39 |            0.33 |              345.38 |          nan    |
 
 ![cumulative](figures/cumulative_synthetic.png)

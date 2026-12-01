@@ -61,3 +61,12 @@ def test_long_only_is_fully_invested_and_active(setup):
     bt = backtest.long_only_tilt(panel, "attn", sectors)
     assert np.allclose(bt.weights.sum(axis=1), 1)
     assert (bt.weights >= 0).all().all()
+
+
+def test_monthly_rebalance_trades_only_every_fourth_week(setup):
+    panel, sectors, _ = setup
+    bt = backtest.desk_long_short(panel, "attn", sectors, band=0.0, rebalance_every=4)
+    traded = (bt.returns["turnover"] > 0).to_numpy()
+    assert traded[0] and not traded[1:4].any() and traded[4]
+    weekly = backtest.desk_long_short(panel, "attn", sectors, band=0.0)
+    assert bt.returns["turnover"].mean() < 0.6 * weekly.returns["turnover"].mean()

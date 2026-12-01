@@ -8,8 +8,10 @@ direct measure of mainland money flowing into a name.
 Sources, in order of preference:
 
 1. **Tushare** ``hk_hold`` (free account; some endpoints need account points).
-   Set ``TUSHARE_TOKEN`` in the environment. Rows with ``exchange == "HK"``
-   are southbound holdings of HK stocks.
+   Put the token in ``TUSHARE_TOKEN`` or in a one-line file ``.tushare_token``
+   at the repo root (git-ignored). Rows with ``exchange == "HK"`` are
+   southbound holdings of HK stocks. New free accounts have few points, and
+   some endpoints refuse them; the error is logged and the run continues.
 2. **CSV** in ``data/manual/southbound/`` with columns
    ``date, ticker, shares, pct_of_issued`` (e.g. saved from HKEX's
    Stock Connect Shareholding search, which covers recent history only).
@@ -52,8 +54,11 @@ def fetch_tushare(tickers: list[str], start: str, end: str, cache: Path | None =
     if cache is not None and cache.exists():
         return pd.read_csv(cache, parse_dates=["date"])
     token = os.environ.get("TUSHARE_TOKEN")
+    token_file = Path(__file__).resolve().parents[3] / ".tushare_token"
+    if not token and token_file.exists():
+        token = token_file.read_text().strip()
     if not token:
-        log.warning("TUSHARE_TOKEN not set; skipping southbound holdings")
+        log.warning("no Tushare token (TUSHARE_TOKEN or .tushare_token); skipping southbound holdings")
         return pd.DataFrame(columns=COLUMNS)
     import tushare as ts  # optional dependency
 
@@ -63,9 +68,16 @@ def fetch_tushare(tickers: list[str], start: str, end: str, cache: Path | None =
         if not t.endswith(".HK"):
             continue
         code = f"{int(t.split('.')[0]):05d}"
-        raw = pro.hk_hold(code=code, exchange="HK",
-                          start_date=pd.Timestamp(start).strftime("%Y%m%d"),
-                          end_date=pd.Timestamp(end).strftime("%Y%m%d"))
+        try:
+            raw = pro.hk_hold(code=code, exchange="HK",
+                              start_date=pd.Timestamp(start).strftime("%Y%m%d"),
+                              end_date=pd.Timestamp(end).strftime("%Y%m%d"))
+        except Exception as e:  # tushare raises plain Exceptions for permission / quota errors
+            log.warning("Tushare hk_hold failed for %s: %s", t, e)
+            if "权限" in str(e) or "积分" in str(e) or "permission" in str(e).lower():
+                log.warning("Tushare account lacks access to hk_hold; stopping southbound fetch")
+                break
+            continue
         if raw is not None and not raw.empty:
             frames.append(from_tushare_frame(raw))
     out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=COLUMNS)

@@ -163,6 +163,10 @@ def build_panel(
         mask.index.names = ["date", "ticker"]
         panel = panel[mask.reindex(panel.index).fillna(False).astype(bool)]
     panel = panel.dropna(subset=["attn", "ret_1w"]).sort_index()
+    # Slow version: trailing 4-week mean of the weekly signal (past data only).
+    # Fixed ex ante at 4 weeks to match the shortest horizon where attention
+    # effects are typically reported; trades far less than the weekly signal.
+    panel["attn_4w"] = panel.groupby(level="ticker")["attn"].transform(lambda x: x.rolling(4, min_periods=2).mean())
     if "flow" in panel:
         panel["attn_perp"] = orthogonalize(panel, "attn", "flow")
     return panel

@@ -220,6 +220,9 @@ def main() -> None:
     for sgl in signals:
         runs[(sgl, "desk long-short")] = backtest.desk_long_short(
             panel, sgl, sectors, market=market, shortable=shortable, costs=cfg["costs"], min_names=min_n)
+    runs[("attn_4w", "desk L/S, 4-week rebalance")] = backtest.desk_long_short(
+        panel, "attn_4w", sectors, market=market, shortable=shortable, costs=cfg["costs"], min_names=min_n,
+        rebalance_every=4)
     runs[("attn", "naive tercile L/S")] = backtest.long_short(panel, costs=cfg["costs"], allow_short=shortable, min_names=min_n)
     runs[("attn", "long-only tilt (active)")] = backtest.long_only_tilt(panel, "attn", sectors, costs=cfg["costs"], min_names=min_n)
 
