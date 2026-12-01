@@ -1,0 +1,30 @@
+name: Fetch GDELT news counts
+
+# Runs the GDELT pull from GitHub's network and commits the daily counts to
+# data/raw/gdelt/ (open data, a few hundred KB), so local runs read them from
+# cache. Start it from the Actions tab ("Run workflow").
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests pyyaml
+      - run: python scripts/fetch_gdelt.py
+      - name: Commit cached counts
+        run: |
+          git config user.name "stellt"
+          git config user.email "150614701+stellt@users.noreply.github.com"
+          git add -f data/raw/gdelt/*.csv
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Add GDELT daily news counts (fetched by workflow)"
+          git push
