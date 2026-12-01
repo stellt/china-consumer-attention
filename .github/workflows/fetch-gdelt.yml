@@ -25,6 +25,7 @@ jobs:
         run: |
           git config user.name "stellt"
           git config user.email "150614701+stellt@users.noreply.github.com"
+          ls data/raw/gdelt/*.csv >/dev/null 2>&1 || { echo "nothing fetched"; exit 0; }
           git add -f data/raw/gdelt/*.csv
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "Add GDELT daily news counts (fetched by workflow)"

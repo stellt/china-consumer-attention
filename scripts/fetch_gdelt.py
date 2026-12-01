@@ -37,14 +37,15 @@ for ticker, q in queries.items():
         continue
     try:
         df = gdelt.fetch_query(q, cfg["sample"]["start"], end, session)
-    except RuntimeError as e:
-        logging.warning("%s: %s", ticker, e)
+    except (RuntimeError, requests.RequestException) as e:
+        # Throttled or connection dropped: stop at once rather than keep knocking.
+        logging.warning("%s: %s; stopping this run", ticker, e)
         failed.append(ticker)
-        continue
+        break
     if not df.empty:
         df.to_csv(path, index=False)
         done += 1
         logging.info("cached %s (%d rows)", ticker, len(df))
     else:
         logging.warning("%s: no coverage for %r", ticker, q)
-print(f"cached {done}/{len(queries)} names; still rate-limited: {failed}")
+print(f"cached {done}/{len(queries)} names; stopped at: {failed}")
