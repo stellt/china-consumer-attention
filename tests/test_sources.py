@@ -112,3 +112,32 @@ def test_event_study_measures_planted_jump():
     assert len(jumped) >= 5
     assert jumped.mean() > 0.06            # ~8% minus 1/12 of it leaking into the benchmark
     assert abs(others.mean()) < 0.02
+
+
+def test_http_helper_identifies_and_backs_off(monkeypatch):
+    from attnfactor.data import _http
+
+    calls, sleeps = [], []
+
+    class Resp:
+        def __init__(self, code, headers=None):
+            self.status_code, self.headers = code, headers or {}
+
+    class Sess:
+        def get(self, url, params=None, headers=None, timeout=None):
+            calls.append(headers["User-Agent"])
+            return Resp(429, {"Retry-After": "3"}) if len(calls) == 1 else Resp(200)
+
+    monkeypatch.setattr(_http.time, "sleep", lambda s: sleeps.append(s))
+    r = _http.get(Sess(), "https://example.org")
+    assert r.status_code == 200 and sleeps == [3.0]
+    assert _http.REPO_URL in calls[0] and "@" not in calls[0]
+
+
+def test_gdelt_whole_span_is_one_request(monkeypatch):
+    payload = json.loads((ROOT / "tests" / "fixtures" / "gdelt_timelinevolraw.json").read_text())
+    n = []
+    monkeypatch.setattr(gdelt, "_request", lambda s, q, a, b: (n.append(1), gdelt.parse_timeline(payload))[1])
+    monkeypatch.setattr(gdelt.time, "sleep", lambda s: None)
+    df = gdelt.fetch_query('"Pop Mart"', "2017-01-01", "2026-11-27")
+    assert len(n) == 1 and len(df) == 3

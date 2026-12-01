@@ -147,11 +147,11 @@ and it's why Fama-MacBeth is the headline estimator.
 
 ```bash
 pip install -r requirements.txt
-make test        # 25 unit tests, no network
+make test        # 27 unit tests, no network
 make synthetic   # full pipeline on simulated data
 make wiki        # look up Wikipedia titles via Wikidata -> config/wiki_candidates.yaml (review!)
 export TUSHARE_TOKEN=...   # optional, for Southbound holdings
-make live        # fetch live data and write reports/results_live.md (first GDELT pull ~40 min, then cached)
+make live        # fetch live data and write reports/results_live.md (a few minutes; cached after)
 ```
 
 ## Limitations

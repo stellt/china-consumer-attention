@@ -11,8 +11,9 @@ from __future__ import annotations
 
 import requests
 
+from attnfactor.data._http import get as http_get
+
 WIKIDATA = "https://www.wikidata.org/w/api.php"
-USER_AGENT = "attnfactor/0.1 (academic research)"
 COMPANY_WORDS = ("company", "brand", "chain", "manufacturer", "retailer", "enterprise",
                  "corporation", "group", "business", "公司", "企业", "品牌")
 
@@ -42,14 +43,13 @@ def sitelinks_to_titles(entity: dict) -> dict[str, list[str]]:
 
 def resolve(name: str, session: requests.Session | None = None) -> tuple[str | None, dict[str, list[str]]]:
     s = session or requests.Session()
-    h = {"User-Agent": USER_AGENT}
-    r = s.get(WIKIDATA, params={"action": "wbsearchentities", "search": name, "language": "en",
-                                "type": "item", "limit": 7, "format": "json"}, headers=h, timeout=30)
+    r = http_get(s, WIKIDATA, params={"action": "wbsearchentities", "search": name, "language": "en",
+                                      "type": "item", "limit": 7, "format": "json"}, timeout=30)
     r.raise_for_status()
     qid = pick_candidate(r.json().get("search", []))
     if qid is None:
         return None, {}
-    r = s.get(WIKIDATA, params={"action": "wbgetentities", "ids": qid, "props": "sitelinks",
-                                "sitefilter": "enwiki|zhwiki", "format": "json"}, headers=h, timeout=30)
+    r = http_get(s, WIKIDATA, params={"action": "wbgetentities", "ids": qid, "props": "sitelinks",
+                                      "sitefilter": "enwiki|zhwiki", "format": "json"}, timeout=30)
     r.raise_for_status()
     return qid, sitelinks_to_titles(r.json()["entities"][qid])
