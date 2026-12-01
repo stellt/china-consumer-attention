@@ -89,22 +89,25 @@ Full-sample consumer attention with controls:
 
 ## 6. New-consumption names vs the rest (full sample)
 
-`attn_x_nc` is the extra attention effect for the 2024-26 new-consumption names.
+`attn_x_nc` is the extra attention effect for the 2024-26 new-consumption names. Uses only weeks with at least 3 names in each group.
+
+237 weeks.
 
 |           |    coef |   t (NW) |
 |:----------|--------:|---------:|
-| attn      |  0.0009 |   1.0644 |
-| attn_x_nc | -0.4823 |  -1.0084 |
-| nc        | -0.4769 |  -0.9971 |
+| attn      |  0.001  |   1.1684 |
+| attn_x_nc | -0.0028 |  -1.3046 |
+| nc        |  0.0043 |   1.8026 |
 
 ## 7. Backtests (weekly, net of costs; IS = in-sample, OOS = held-out)
 
 Desk long-short: sector-neutral, vol-scaled, beta-hedged to the Hang Seng Index, no-trade band, unshortable names long-only. Long-only tilt: top third inverse-vol vs equal-weight benchmark, so its Sharpe is an information ratio. Capacity: median AUM at which the largest weekly trade is 10% of that name's weekly volume.
 
-|                                     |   IS Sharpe |   IS t |   IS ann. ret |   OOS Sharpe |   OOS t |   OOS ann. ret |   max DD |   wkly turnover |   gross-net (bp/yr) |   capacity ($m) |
-|:------------------------------------|------------:|-------:|--------------:|-------------:|--------:|---------------:|---------:|----------------:|--------------------:|----------------:|
-| ('attn', 'desk long-short')         |       -0.39 |  -0.56 |         -0.12 |        -1.39 |   -2.75 |          -0.26 |    -0.8  |            1.03 |             2400.87 |            4.48 |
-| ('attn', 'naive tercile L/S')       |       -0.58 |  -0.84 |         -0.16 |        -0.96 |   -1.9  |          -0.18 |    -0.73 |            0.97 |             2285.82 |          nan    |
-| ('attn', 'long-only tilt (active)') |       -1.05 |  -1.51 |         -0.18 |        -0.51 |   -1.01 |          -0.05 |    -0.46 |            0.47 |              959.82 |          nan    |
+|                                           |   IS Sharpe |   IS t |   IS ann. ret |   OOS Sharpe |   OOS t |   OOS ann. ret |   max DD |   wkly turnover |   gross-net (bp/yr) |   capacity ($m) |
+|:------------------------------------------|------------:|-------:|--------------:|-------------:|--------:|---------------:|---------:|----------------:|--------------------:|----------------:|
+| ('attn', 'desk long-short')               |       -0.39 |  -0.56 |         -0.12 |        -1.39 |   -2.75 |          -0.26 |    -0.8  |            1.03 |             2400.87 |            4.48 |
+| ('attn_4w', 'desk L/S, 4-week rebalance') |       -0.75 |  -1.07 |         -0.18 |        -0.08 |   -0.16 |          -0.01 |    -0.49 |            0.33 |              961.23 |            3.6  |
+| ('attn', 'naive tercile L/S')             |       -0.58 |  -0.84 |         -0.16 |        -0.96 |   -1.9  |          -0.18 |    -0.73 |            0.97 |             2285.82 |          nan    |
+| ('attn', 'long-only tilt (active)')       |       -1.05 |  -1.51 |         -0.18 |        -0.51 |   -1.01 |          -0.05 |    -0.46 |            0.47 |              959.82 |          nan    |
 
 ![cumulative](figures/cumulative_live.png)
