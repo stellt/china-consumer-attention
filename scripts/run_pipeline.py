@@ -191,10 +191,22 @@ def main() -> None:
         lines.append(f"_only {es['n_events']} usable events_\n")
 
     # 6. New-consumption subgroup
-    sub = models.fama_macbeth(samples["full"], "fwd_1w", x=["attn", "attn_x_nc", "nc", *models.CONTROLS], min_names=min_n)
+    # Only weeks with at least 3 names on each side of the split: with one or two
+    # new-consumption names, the standardised dummy and interaction blow up.
+    full = samples["full"]
+    sub_x = ["attn", "attn_x_nc", "nc", *models.CONTROLS]
+    counts = full[sub_x + ["fwd_1w"]].dropna().groupby(level="date")["nc"].agg(["sum", "size"])
+    ok = counts.index[(counts["sum"] >= 3) & (counts["size"] - counts["sum"] >= 3)]
+    sub_panel = full[full.index.get_level_values("date").isin(ok)]
     lines.append("## 6. New-consumption names vs the rest (full sample)\n")
-    lines.append("`attn_x_nc` is the extra attention effect for the 2024-26 new-consumption names.\n")
-    lines.append(fmt(sub.table().loc[["attn", "attn_x_nc", "nc"]]) + "\n")
+    lines.append("`attn_x_nc` is the extra attention effect for the 2024-26 new-consumption names. "
+                 "Uses only weeks with at least 3 names in each group.\n")
+    if len(ok) >= 26:
+        sub = models.fama_macbeth(sub_panel, "fwd_1w", x=sub_x, min_names=min_n)
+        lines.append(f"{sub.n_periods} weeks.\n")
+        lines.append(fmt(sub.table().loc[["attn", "attn_x_nc", "nc"]]) + "\n")
+    else:
+        lines.append(f"_only {len(ok)} weeks have at least 3 names in each group; not estimated_\n")
 
     # 7. Backtests: desk-style long-short per signal, naive baseline, long-only tilt
     sectors = {n["ticker"]: n["sector"] for n in cfg["names"]}

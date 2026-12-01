@@ -102,7 +102,9 @@ Full-sample horse race with controls:
 
 ## 6. New-consumption names vs the rest (full sample)
 
-`attn_x_nc` is the extra attention effect for the 2024-26 new-consumption names.
+`attn_x_nc` is the extra attention effect for the 2024-26 new-consumption names. Uses only weeks with at least 3 names in each group.
+
+534 weeks.
 
 |           |   coef |   t (NW) |
 |:----------|-------:|---------:|
